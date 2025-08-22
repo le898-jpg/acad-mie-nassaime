@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>أكاديمية النسائم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شريط الاختصارات العلوي -->
+    <nav class="navbar">
+        <span class="nav-title">أكاديمية النسائم</span>
+        <ul class="nav-shortcuts">
+            <li><a href="#" id="home-link">الرئيسية</a></li>
+            <li><a href="#" id="lessons-link">الدروس</a></li>
+            <li><a href="#" id="videos-link">مقاطع الفيديو</a></li>
+            <li><a href="#" id="live-link">الدروس المباشرة</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-layout">
+        <!-- الشريط الجانبي للأزرار -->
+        <aside class="sidebar" id="sidebar">
+            <button id="add-user-btn" style="display:none;">إضافة مستخدم جديد</button>
+            <button id="add-lesson-btn" style="display:none;">إضافة درس جديد</button>
+            <button id="add-video-btn" style="display:none;">تحميل فيديو جديد</button>
+            <button id="show-users-btn" style="display:none;">عرض المستخدمين</button>
+            <button id="add-live-btn" style="display:none;">إضافة رابط درس مباشر</button>
+            <button id="logout-btn" style="display:none;">تسجيل الخروج</button>
+        </aside>
+
+        <div class="content-area">
+            <!-- الهيدر -->
+            <header>
+                <h1>أكاديمية النسائم</h1>
+                <h3 class="tagline">نحو تعليمٍ مميز وجودة عالية في نقل المعرفة</h3>
+            </header>
+
+            <!-- واجهة تسجيل الدخول -->
+            <section id="login-section">
+                <h2>تسجيل الدخول</h2>
+                <form id="login-form">
+                    <input type="text" id="login-username" placeholder="اسم المستخدم" required>
+                    <input type="password" id="login-password" placeholder="كلمة المرور" required>
+                    <button type="submit">دخول</button>
+                </form>
+            </section>
+
+            <!-- محتوى المنصة يظهر بعد تسجيل الدخول -->
+            <section id="platform-content" style="display:none;">
+                <!-- إضافة مستخدم (نموذج مخفي) -->
+                <form id="add-user-form" style="display:none;">
+                    <input type="text" id="new-username" placeholder="اسم المستخدم الجديد" required>
+                    <input type="password" id="new-password" placeholder="كلمة المرور" required>
+                    <button type="submit">إضافة</button>
+                </form>
+
+                <!-- إضافة درس مباشر (نموذج مخفي) -->
+                <form id="add-live-form" style="display:none;">
+                    <input type="text" id="live-title" placeholder="عنوان الدرس المباشر" required>
+                    <input type="url" id="live-link-input" placeholder="رابط Google Meet" required>
+                    <button type="submit">إضافة</button>
+                </form>
+                
+                <!-- سيكشن عرض المستخدمين (مخفي افتراضياً) -->
+                <section id="users-section" style="display:none;">
+                    <h2>المستخدمون</h2>
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المستخدم</th>
+                                <th>كلمة المرور</th>
+                                <th>الحالة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- المستخدمون يضافون هنا -->
+                        </tbody>
+                    </table>
+                </section>
+                
+                <!-- سيكشن عرض الدروس -->
+                <section id="lessons-section">
+                    <h2>الدروس</h2>
+                    <input type="file" id="lesson-upload" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" style="display:none;">
+                    <ul id="lessons-list"></ul>
+                </section>
+                
+                <!-- سيكشن الفيديوهات -->
+                <section id="videos-section">
+                    <h2>مقاطع الفيديو</h2>
+                    <input type="file" id="video-upload" accept="video/*" style="display:none;">
+                    <ul id="videos-list"></ul>
+                </section>
+
+                <!-- سيكشن الدروس المباشرة -->
+                <section id="live-section" style="display:none;">
+                    <h2>الدروس المباشرة (Google Meet)</h2>
+                    <ul id="live-list"></ul>
+                    <!-- جدول الطلبات بانتظار التفعيل (للأدمن فقط) -->
+                    <div id="baridi-requests-section" style="display:none;">
+                        <h3>طلبات الدفع عبر بريدي موب</h3>
+                        <table id="baridi-requests-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الطالب</th>
+                                    <th>اسم الدرس</th>
+                                    <th>رقم العملية</th>
+                                    <th>صورة الوصل</th>
+                                    <th>الحالة</th>
+                                    <th>تفعيل</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- الطلبات هنا -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- نافذة الدفع عبر بريدي موب -->
+                <div id="baridi-modal" style="display:none;" class="payment-modal">
+                    <div class="payment-content">
+                        <span id="close-baridi" style="float:left; cursor:pointer; font-size:1.4em;">&times;</span>
+                        <h3>الدفع عبر بريدي موب</h3>
+                        <p>يرجى الدفع إلى الحساب التالي عبر BaridiMob:</p>
+                        <ul>
+                            <li>رقم CCP: <b>12345678 clé 45</b></li>
+                            <li>أو رقم الهاتف: <b>0770123456</b></li>
+                            <li>المبلغ: <b>1000 دج</b></li>
+                        </ul>
+                        <p>بعد الدفع، أدخل رقم العملية أو ارفع صورة إيصال الدفع:</p>
+                        <input type="text" id="baridi-ref" placeholder="رقم العملية (Transaction ID)">
+                        <input type="file" id="baridi-proof" accept="image/*">
+                        <button id="send-baridi-proof">إرسال</button>
+                        <div id="baridi-wait" style="display:none; color:#4ab3d7; margin-top:8px;">
+                            تم إرسال الطلب. سيتم مراجعة الدفع من الإدارة قريبًا.
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- حقوق النشر -->
+            <footer>
+                جميع الحقوق محفوظة © أكاديمية النسائم 2025
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
